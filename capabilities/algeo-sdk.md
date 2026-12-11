@@ -6,11 +6,12 @@
 
 ## 生成与交付流程
 
+先按[大角账号授权与 App ID](algeo-mcp-auth.md)通过 MCP 查得 SDK 应用的 `appId`，再初始化创作环境和演示实例。
+
 1. **生成和调试。** 在创作环境创建编辑实例，通过 `editor.repl(command)` 构造几何、核对数学关系并修正错误。用编辑画板检查效果，也可将阶段快照加载到演示实例检查布局和 Reveal。
 2. **导出定稿。** 确认构造和演示效果后，将拖拽点、滑块和视角调整到课堂起始状态，再调用 `editor.document.getContent()`，取得完整的 `FileContentLatest` 工程快照。每次修改几何工程后重新导出。
 3. **发布与启动。** 将完整快照内嵌到交付 HTML。每次打开课件，只创建演示实例并调用 `presentation.loadFile(snapshot)`。把编辑实例、REPL 命令、`loadSource()` 和创作辅助代码留在生成环境。需要继续编辑时，在创作环境用 `editor.document.loadContent(snapshot)` 恢复工程。见[课件启动与快照内嵌](algeo-sdk-integration.md#课件启动与快照内嵌)。
 
-**本地 HTML 必须通过 `file://` 直接打开。此场景创建编辑和演示实例都无需传入鉴权参数，不传 `auth` 或 appId，也不要求启动本地 HTTP 服务。** 远程 SDK 资源仍需联网。
 
 ## 在创作环境调试画板
 
@@ -24,12 +25,12 @@
 
 不要用 `display:none` 或零尺寸容器初始化编辑实例，以免内嵌画板无法正确测量。挂载尺寸和演示区域布局由 agent 按页面需要调整。
 
-下面代码在 SDK 脚本和容器就绪后执行。`authOptions` 由页面按入口设置。在线使用部署配置中的 `{ auth: { appId } }`，本地使用 `{}` 检查免鉴权兼容性。
+将 `YOUR_APP_ID` 替换为 MCP 查得的 App ID。
 
 ```js
 const editor = await AlgeoSdk.createEditor(
   document.getElementById('geometry-editor'),
-  { ...authOptions, ui: { navbar: false, slidePanel: false, toolboxPanel: false,
+  { auth: { appId: 'YOUR_APP_ID' }, ui: { navbar: false, slidePanel: false, toolboxPanel: false,
           algebraPanel: false, docPanel: false } }
 );
 

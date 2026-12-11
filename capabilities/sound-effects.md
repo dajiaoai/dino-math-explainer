@@ -26,7 +26,7 @@
 node scripts/select-sound-effects.cjs correct incorrect highlight tick time-up
 ```
 
-脚本输出按语义 ID 索引的 Data URL JSON。把输出写入 HTML 脚本的 `cueUrls`，让同一份课件的全部页面共用这份映射。继续完善预览或局部修改时，沿用已选的音效，仅为新增语义再运行脚本。缺素材时脚本会提示并省略对应键，课件照常显示反馈。交付前用 `file://` 打开 HTML，确认音频直接从内嵌数据播放。
+脚本输出按语义 ID 索引的 Data URL JSON。把输出写入 HTML 脚本的 `cueUrls`，让同一份课件的全部页面共用这份映射。继续完善预览或局部修改时，沿用已选的音效，仅为新增语义再运行脚本。缺素材时脚本会提示并省略对应键，课件照常显示反馈。交付前确认课件能播放内嵌音效。
 
 新增候选时，把 WAV、MP3 或 OGG 直接放在[音效素材目录](../assets/sound-effects/)中，命名为 `<语义 ID>--<自定名称>.<扩展名>`，例如 `time-up--铃声.wav`。可用 `--assets-dir <目录>` 选择其他素材库，脚本也支持已有的语义子目录。分发课件时按素材许可处理。
 

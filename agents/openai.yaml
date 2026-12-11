@@ -1,3 +1,11 @@
 interface:
   display_name: "数学动态讲解"
-  short_description: "创建与修改教师主导的分步交互数学课件，交付支持本地打开的在线 HTML"
+  short_description: "创建与修改教师主导的分步交互数学 HTML 课件"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "dajiao"
+      description: "通过大角账号授权查询几何 SDK 应用及 App ID"
+      transport: "streamable_http"
+      url: "https://api.dajiaoai.com/mcp"
