@@ -14,7 +14,7 @@
 
 将创作环境用 `editor.document.getContent()` 导出的完整工程对象写入 HTML 的 `application/json` 数据块。用 `JSON.stringify(snapshot).replace(/</g, '\\u003c')` 转义 `<`，防止快照内容提前关闭数据块。
 
-用转义后的快照替换 `__ALGEO_SNAPSHOT__`，用 MCP 查得的 App ID 替换 `YOUR_APP_ID`。
+用转义后的快照替换 `__ALGEO_SNAPSHOT__`，用当前项目的有效 App ID 替换 `YOUR_APP_ID`。
 
 ```html
 <div id="geometry-presentation" style="width:100%;height:100%"></div>
@@ -41,7 +41,7 @@
 ## 嵌入异常与验证
 
 - 保持演示容器和 SDK iframe 可见，让 SDK 自己展示错误原因、解决步骤和操作入口。外层 HTML 的 `catch`、`onerror` 或超时处理可记录诊断。保留原生提示的显示区域与交互，避免用遮罩、通用报错、备用画布或清空 iframe 覆盖它。
-- 打开最终课件，确认 SDK 使用查得的 `appId` 初始化并加载快照。检查初始画面、几何关系、标注、拖拽或滑块联动，以及 Reveal 前进和回退。
+- 打开最终课件，确认 SDK 使用当前项目的 `appId` 初始化并加载快照。检查初始画面、几何关系、标注、拖拽或滑块联动，以及 Reveal 前进和回退。
 
 ## 演示编排
 

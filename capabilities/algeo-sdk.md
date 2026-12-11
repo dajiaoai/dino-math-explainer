@@ -6,11 +6,12 @@
 
 ## 生成与交付流程
 
-先按[大角账号授权与 App ID](algeo-mcp-auth.md)通过 MCP 查得 SDK 应用的 `appId`，再初始化创作环境和演示实例。
+1. **取得 App ID。** 复用当前项目或用户提供的有效 `appId`。缺少时按[大角账号授权与 App ID](algeo-mcp-auth.md)查询。拿到 App ID 后直接进入本地创作页。
+2. **生成和调试。** 在工作区创建临时 HTML 创作页，由本地浏览器打开。用与 SDK 鉴权配置匹配的地址加载页面，初始化 `AlgeoSdk.createEditor(...)`。通过浏览器自动化或页内脚本调用同一个本地实例的 `editor.repl(command)`。所有 `help`、试算、构造、Reveal 编排和回读均在该实例中完成。首次调用可用 `help syntax` 检查创作通路。用编辑画板检查效果，也可将阶段快照加载到演示实例检查布局和 Reveal。
+3. **导出定稿。** 将拖拽点、滑块和视角调整到课堂起始状态，从刚才验证的编辑实例调用 `editor.document.getContent()`，取得完整的 `FileContentLatest` 工程快照。每次修改几何工程后重新导出。
+4. **发布与启动。** 将完整快照内嵌到交付 HTML。每次打开课件，只创建演示实例并调用 `presentation.loadFile(snapshot)`。把编辑实例、REPL 命令、`loadSource()` 和创作辅助代码留在生成环境。需要继续编辑时，在创作环境用 `editor.document.loadContent(snapshot)` 恢复工程。见[课件启动与快照内嵌](algeo-sdk-integration.md#课件启动与快照内嵌)。
 
-1. **生成和调试。** 在创作环境创建编辑实例，通过 `editor.repl(command)` 构造几何、核对数学关系并修正错误。用编辑画板检查效果，也可将阶段快照加载到演示实例检查布局和 Reveal。
-2. **导出定稿。** 确认构造和演示效果后，将拖拽点、滑块和视角调整到课堂起始状态，再调用 `editor.document.getContent()`，取得完整的 `FileContentLatest` 工程快照。每次修改几何工程后重新导出。
-3. **发布与启动。** 将完整快照内嵌到交付 HTML。每次打开课件，只创建演示实例并调用 `presentation.loadFile(snapshot)`。把编辑实例、REPL 命令、`loadSource()` 和创作辅助代码留在生成环境。需要继续编辑时，在创作环境用 `editor.document.loadContent(snapshot)` 恢复工程。见[课件启动与快照内嵌](algeo-sdk-integration.md#课件启动与快照内嵌)。
+SDK 启动、鉴权或命令执行失败时，按实际错误检查脚本加载、页面地址、App ID 或具体命令。修复后在本地复验；仍无法运行时，报告几何步骤的阻塞并继续可独立完成的课件工作。MCP REPL 不能用于诊断、执行或导出。
 
 
 ## 在创作环境调试画板
@@ -25,7 +26,7 @@
 
 不要用 `display:none` 或零尺寸容器初始化编辑实例，以免内嵌画板无法正确测量。挂载尺寸和演示区域布局由 agent 按页面需要调整。
 
-将 `YOUR_APP_ID` 替换为 MCP 查得的 App ID。
+将 `YOUR_APP_ID` 替换为当前项目的有效 App ID。
 
 ```js
 const editor = await AlgeoSdk.createEditor(

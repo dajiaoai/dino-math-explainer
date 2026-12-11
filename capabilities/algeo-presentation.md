@@ -12,7 +12,7 @@ JSX 用于定义幻灯片中的 UI 内容；Reveal 将动作安排到演示的�
 
 ## Standalone Reveal
 
-在 REPL 中使用 `reveal <动作> at <步骤ID>`。目标必须是已定义的对象；`set` 的目标必须是滑动条。
+通过本地 SDK 的 `editor.repl(command)` 执行 `reveal <动作> at <步骤ID>`。目标必须是已定义的对象；`set` 的目标必须是滑动条。
 
 | 动作 | 语法 | 作用 |
 | --- | --- | --- |
